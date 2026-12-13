@@ -1,7 +1,7 @@
 # Suíte de performance — E-commerce Performance Lab API
 
-Suíte acadêmica de testes com Grafana k6 para a API de eCommerce do professor:
-[tiagotaq/ecommerce_performance_lab_api](https://github.com/tiagotaq/ecommerce_performance_lab_api).
+Suíte acadêmica de testes com Grafana k6 para uma API de eCommerce:
+[repositório da API](https://github.com/tiagotaq/ecommerce_performance_lab_api).
 Repositório deste projeto: [bdorea/ecommerce-performance-k6](https://github.com/bdorea/ecommerce-performance-k6).
 Os testes preservam o comportamento original da API, inclusive suas injeções
 deliberadas de latência e erros HTTP 503. Thresholds reprovados são resultados,
@@ -21,7 +21,7 @@ test/k6/
   smoke.js         Uma jornada para validar a instalação e os contratos
   closed.js        Carga fechada com ramping-vus e think time
   open.js          Carga aberta com constant-arrival-rate
-Dockerfile.api     Imagem da API do professor fixada no commit documentado
+Dockerfile.api     Imagem da API fixada no commit documentado
 docker-compose.yml API e executor k6
 EVIDENCIAS.md      Metodologia, resultados observados e rastreabilidade
 ```
@@ -106,9 +106,9 @@ arquivo `k6-v2.4.0-windows-amd64.zip` da
 [release 2.4.0](https://github.com/grafana/k6/releases/tag/v2.4.0), extraia
 `k6.exe` para uma pasta no `PATH` e confirme com `k6 version`.
 
-A API do professor usa armazenamento em memória e repovoa seus dados na
-inicialização. Seu README informa que ela inicia em `http://localhost:3000`,
-com administrador `admin@ecommerce.local` / `123456`, e Swagger em
+A API usa armazenamento em memória e repovoa seus dados na inicialização.
+Ela inicia em `http://localhost:3000`, com administrador
+`admin@ecommerce.local` / `123456`, e Swagger em
 `/api-docs` (OpenAPI JSON em `/api-docs/openapi.json`). Não é necessário alterar
 o repositório da API.
 
