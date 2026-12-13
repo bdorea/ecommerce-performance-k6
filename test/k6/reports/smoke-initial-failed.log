@@ -1,0 +1,185 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: .\test\k6\smoke.js
+ web dashboard: http://127.0.0.1:5665
+        output: json (C:\projetos\performance\test\k6\reports\smoke-raw.json)
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 3m30s max duration (incl. graceful stop):
+              * smoke: 1 iterations shared among 1 VUs (maxDuration: 3m0s, gracefulStop: 30s)
+
+
+running (0m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+smoke   [   0% ] 1 VUs  0m01.0s/3m0s  0/1 shared iters
+k6.exe : time="2026-12-13T13:48:01-03:00" level=error msg="ReferenceError: URLSearchParams is not defined\n\tat 
+searchProducts (file:///C:/projetos/performance/test/k6/services/catalog.js:37:22(1))\n\tat runJourney 
+(file:///C:/projetos/performance/test/k6/scenarios/journey.js:54:17(140))\n\tat default 
+(file:///C:/projetos/performance/test/k6/smoke.js:12:13(5))\n" executor=shared-iterations hint="script exception" 
+scenario=smoke source=stacktrace
+No linha:2 caractere:437
++ ... k6\k6.exe'; & $k6 run --out "json=$report\smoke-raw.json" --summary-e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-12-1...urce=stacktrace:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+time="2026-12-13T13:48:01-03:00" level=warning msg="The test run was short, report generation was skipped (not enough 
+data)"
+
+
+  █ THRESHOLDS 
+
+    application_errors{endpoint:auth_login}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:auth_me}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:auth_register}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:cart_add}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:cart_get}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:orders_create}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:orders_detail}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:orders_list}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:products_detail}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:products_fixture_create}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:products_list}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:search_products}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    http_req_duration{endpoint:auth_login}
+    ✓ 'avg<=400' avg=16.89ms
+
+    http_req_duration{endpoint:auth_me}
+    ✓ 'avg<=400' avg=1.06ms
+
+    http_req_duration{endpoint:auth_register}
+    ✓ 'avg<=400' avg=16.53ms
+
+    http_req_duration{endpoint:cart_add}
+    ✓ 'avg<=400' avg=0s
+
+    http_req_duration{endpoint:cart_get}
+    ✓ 'avg<=400' avg=0s
+
+    http_req_duration{endpoint:orders_create}
+    ✓ 'avg<=400' avg=0s
+
+    http_req_duration{endpoint:orders_detail}
+    ✓ 'avg<=400' avg=0s
+
+    http_req_duration{endpoint:orders_list}
+    ✓ 'avg<=400' avg=0s
+
+    http_req_duration{endpoint:products_detail}
+    ✓ 'avg<=400' avg=1.28ms
+
+    http_req_duration{endpoint:products_fixture_create}
+    ✓ 'avg<=400' avg=2.47ms
+
+    http_req_duration{endpoint:products_list}
+    ✓ 'avg<=400' avg=54.78ms
+
+    http_req_duration{endpoint:search_products}
+    ✓ 'avg<=400' avg=0s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 14      12.427276/s
+    checks_succeeded...: 100.00% 14 out of 14
+    checks_failed......: 0.00%   0 out of 14
+
+    ✓ auth_login expected status
+    ✓ auth_login valid response body
+    ✓ products_fixture_create expected status
+    ✓ products_fixture_create valid response body
+    ✓ auth_register expected status
+    ✓ auth_register valid response body
+    ✓ auth_me expected status
+    ✓ auth_me valid response body
+    ✓ products_list expected status
+    ✓ products_list valid response body
+    ✓ products_detail expected status
+    ✓ products_detail valid response body
+
+    CUSTOM
+    application_errors.......................: 0.00%  0 out of 7
+      { endpoint:auth_login }................: 0.00%  0 out of 2
+      { endpoint:auth_me }...................: 0.00%  0 out of 1
+      { endpoint:auth_register }.............: 0.00%  0 out of 1
+      { endpoint:cart_add }..................: 0.00%  0 out of 0
+      { endpoint:cart_get }..................: 0.00%  0 out of 0
+      { endpoint:orders_create }.............: 0.00%  0 out of 0
+      { endpoint:orders_detail }.............: 0.00%  0 out of 0
+      { endpoint:orders_list }...............: 0.00%  0 out of 0
+      { endpoint:products_detail }...........: 0.00%  0 out of 1
+      { endpoint:products_fixture_create }...: 0.00%  0 out of 1
+      { endpoint:products_list }.............: 0.00%  0 out of 1
+      { endpoint:search_products }...........: 0.00%  0 out of 0
+    endpoint_duration........................: avg=15.7ms  min=1.06ms  med=16.03ms max=54.78ms p(90)=32.57ms p(95)=43.67ms
+    endpoint_requests........................: 7      6.213638/s
+    journeys_started.........................: 1      0.887663/s
+    script_errors............................: 0.00%  0 out of 7
+    transport_errors.........................: 0.00%  0 out of 7
+
+    HTTP
+    http_req_duration........................: avg=15.7ms  min=1.06ms  med=16.03ms max=54.78ms p(90)=32.57ms p(95)=43.67ms
+      { endpoint:auth_login }................: avg=16.89ms min=16.03ms med=16.89ms max=17.76ms p(90)=17.59ms p(95)=17.67ms
+      { endpoint:auth_me }...................: avg=1.06ms  min=1.06ms  med=1.06ms  max=1.06ms  p(90)=1.06ms  p(95)=1.06ms 
+      { endpoint:auth_register }.............: avg=16.53ms min=16.53ms med=16.53ms max=16.53ms p(90)=16.53ms p(95)=16.53ms
+      { endpoint:cart_add }..................: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s     
+      { endpoint:cart_get }..................: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s     
+      { endpoint:orders_create }.............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s     
+      { endpoint:orders_detail }.............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s     
+      { endpoint:orders_list }...............: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s     
+      { endpoint:products_detail }...........: avg=1.28ms  min=1.28ms  med=1.28ms  max=1.28ms  p(90)=1.28ms  p(95)=1.28ms 
+      { endpoint:products_fixture_create }...: avg=2.47ms  min=2.47ms  med=2.47ms  max=2.47ms  p(90)=2.47ms  p(95)=2.47ms 
+      { endpoint:products_list }.............: avg=54.78ms min=54.78ms med=54.78ms max=54.78ms p(90)=54.78ms p(95)=54.78ms
+      { endpoint:search_products }...........: avg=0s      min=0s      med=0s      max=0s      p(90)=0s      p(95)=0s     
+      { expected_response:true }.............: avg=15.7ms  min=1.06ms  med=16.03ms max=54.78ms p(90)=32.57ms p(95)=43.67ms
+    http_req_failed..........................: 0.00%  0 out of 7
+    http_reqs................................: 7      6.213638/s
+
+    EXECUTION
+    dropped_iterations.......................: 0      0/s
+    iteration_duration.......................: avg=1.09s   min=1.09s   med=1.09s   max=1.09s   p(90)=1.09s   p(95)=1.09s  
+    iterations...............................: 1      0.887663/s
+    vus......................................: 1      min=1      max=1
+    vus_max..................................: 1      min=1      max=1
+
+    NETWORK
+    data_received............................: 4.5 kB 4.0 kB/s
+    data_sent................................: 1.5 kB 1.3 kB/s
+
+
+
+
+running (0m01.1s), 0/1 VUs, 1 complete and 0 interrupted iterations
+smoke ✓ [ 100% ] 1 VUs  0m01.1s/3m0s  1/1 shared iters

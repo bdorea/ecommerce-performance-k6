@@ -1,0 +1,4 @@
+# Resultados gerados pelo k6
+/reports/*.json
+/reports/*.csv
+/reports/*.log

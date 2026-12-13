@@ -1,0 +1,113 @@
+
+> ecommerce-performance-lab@1.0.0 test
+> jest --runInBand
+
+  console.error
+    [2026-12-13T16:54:26.090Z] Error: Falha temporária ao processar a solicitação
+        at applyProfile (C:\projetos\ecommerce_performance_lab_api\src\utils\performance.js:10:52)
+        at C:\projetos\ecommerce_performance_lab_api\src\app.js:51:51
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m module[33m.[39mexports [33m=[39m (err[33m,[39m req[33m,[39m res[33m,[39m next) [33m=>[39m { console[33m.[39merror([32m`[${new Date().toISOString()}] ${err.stack || err}`[39m)[33m;[39m res[33m.[39mstatus(err[33m.[39mstatus [33m||[39m [35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mstatus [33m?[39m err[33m.[39mmessage [33m:[39m [32m'Erro interno do servidor'[39m })[33m;[39m }[33m;[39m
+     [90m   |[39m                                                     [31m[1m^[22m[39m
+     [90m 2 |[39m[0m
+
+      at error (src/middlewares/errors.js:1:53)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at router.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at router.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at next (src/app.js:51:892)
+
+node.exe : FAIL tests/api.test.js
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL tests/api.test.js:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  fluxos principais
+    √ registra e autentica usuário; protege /auth/me por JWT (53 ms)
+    √ cria produto protegido e consulta produto (10 ms)
+    √ busca produtos por texto e filtro (64 ms)
+    × adiciona item ao carrinho, cria pedido e atualiza estoque (126 ms)
+  autenticação obrigatória
+    √ GET /auth/me rejeita requisição sem token (2 ms)
+    √ POST /categories rejeita requisição sem token (3 ms)
+    √ POST /products rejeita requisição sem token (2 ms)
+    √ PATCH /products/1 rejeita requisição sem token (2 ms)
+    √ DELETE /products/1 rejeita requisição sem token (3 ms)
+    √ GET /cart rejeita requisição sem token (2 ms)
+    √ POST /cart/items rejeita requisição sem token (2 ms)
+    √ PATCH /cart/items/1 rejeita requisição sem token (2 ms)
+    √ DELETE /cart/items/1 rejeita requisição sem token (2 ms)
+    √ DELETE /cart rejeita requisição sem token (2 ms)
+    √ POST /orders rejeita requisição sem token (1 ms)
+    √ GET /orders rejeita requisição sem token (2 ms)
+    √ GET /orders/1 rejeita requisição sem token (2 ms)
+    √ PATCH /orders/1/status rejeita requisição sem token (2 ms)
+    √ GET /users/me rejeita requisição sem token (2 ms)
+    √ PATCH /users/me rejeita requisição sem token (2 ms)
+    √ rejeita token inválido em uma rota protegida (2 ms)
+
+  ● fluxos principais › adiciona item ao carrinho, cria pedido e atualiza estoque
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 503
+
+    [0m [90m  7 |[39m  test([32m'cria produto protegido e consulta 
+produto'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m r[33m=[39m[36mawait[39m request(app)[33m.[3
+9mpost([32m'/products'[39m)[33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m[32m`Bearer 
+${token}`[39m)[33m.[39msend({name[33m:[39m[32m'Produto de teste'[39m[33m,[39mcategoryId[33m:[39m[35m1[39m
+[33m,[39mprice[33m:[39m[35m15[39m[33m,[39mstock[33m:[39m[35m8[39m})[33m;[39mexpect(r[33m.[39mstatus)[33
+m.[39mtoBe([35m201[39m)[33m;[39mexpect(([36mawait[39m request(app)[33m.[39m[36mget[39m([32m`/products/${r.b
+ody.id}`[39m))[33m.[39mbody[33m.[39mname)[33m.[39mtoBe([32m'Produto de teste'[39m)[33m;[39m})[33m;[39m
+     [90m  8 |[39m  test([32m'busca produtos por texto e 
+filtro'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m r[33m=[39m[36mawait[39m request(app)[33m.[39
+m[36mget[39m([32m'/search/products?q=Notebook&category=Electronics&limit=2'[39m)[33m;[39mexpect(r[33m.[39mstatu
+s)[33m.[39mtoBe([35m200[39m)[33m;[39mexpect(r[33m.[39mbody[33m.[39mitems[33m.[39mlength)[33m.[39mtoBeGrea
+terThan([35m0[39m)[33m;[39mexpect(r[33m.[39mbody[33m.[39mitems[33m.[39mlength)[33m.[39mtoBeLessThanOrEqual(
+[35m2[39m)[33m;[39m})[33m;[39m
+    [31m[1m>[22m[39m[90m  9 |[39m  test([32m'adiciona item ao carrinho, cria pedido e atualiza 
+estoque'[39m[33m,[39m[36masync[39m()[33m=>[39m{[36mconst[39m user[33m=[39m[36mawait[39m request(app)[33m.
+[39mpost([32m'/auth/register'[39m)[33m.[39msend({name[33m:[39m[32m'Comprador'[39m[33m,[39memail[33m:[39m[
+32m'comprador@example.local'[39m[33m,[39mpassword[33m:[39m[32m'123456'[39m})[33m;[39m[36mconst[39m 
+login[33m=[39m[36mawait[39m request(app)[33m.[39mpost([32m'/auth/login'[39m)[33m.[39msend({email[33m:[39m[
+32m'comprador@example.local'[39m[33m,[39mpassword[33m:[39m[32m'123456'[39m})[33m;[39m[36mconst[39m 
+t[33m=[39mlogin[33m.[39mbody[33m.[39mtoken[33m;[39m[36mconst[39m product[33m=[39mdb[33m.[39mproducts[[35
+m0[39m][33m,[39mstarting[33m=[39mproduct[33m.[39mstock[33m;[39mexpect(([36mawait[39m request(app)[33m.[39m
+post([32m'/cart/items'[39m)[33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m[32m`Bearer ${t}`[39m)[33m
+.[39msend({productId[33m:[39mproduct[33m.[39mid[33m,[39mquantity[33m:[39m[35m2[39m}))[33m.[39mstatus)[33m
+.[39mtoBe([35m201[39m)[33m;[39m[36mconst[39m order[33m=[39m[36mawait[39m request(app)[33m.[39mpost([32m'/
+orders'[39m)[33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m[32m`Bearer ${t}`[39m)[33m;[39mexpect(ord
+er[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39mexpect(order[33m.[39mbody[33m.[39mtotal)[33m.[39mtoB
+e([33mNumber[39m((product[33m.[39mprice[33m*[39m[35m2[39m)[33m.[39mtoFixed([35m2[39m)))[33m;[39mexpect(pr
+oduct[33m.[39mstock)[33m.[39mtoBe(starting[33m-[39m[35m2[39m)[33m;[39m[36mconst[39m 
+lookup[33m=[39m[36mawait[39m request(app)[33m.[39m[36mget[39m([32m`/orders/${order.body.id}`[39m)[33m.[39m
+[36mset[39m([32m'Authorization'[39m[33m,[39m[32m`Bearer ${t}`[39m)[33m;[39mexpect(lookup[33m.[39mbody[33m.
+[39mid)[33m.[39mtoBe(order[33m.[39mbody[33m.[39mid)[33m;[39m})[33m;[39m
+     [90m    |[39m                                                                                                   
+                                                                                                                       
+                                                                                                                       
+                                                                                                                       
+                                                                                                                       
+                                                            [31m[1m^[22m[39m
+     [90m 10 |[39m })[33m;[39m
+     [90m 11 |[39m
+     [90m 12 |[39m describe([32m'autenticação obrigatória'[39m[33m,[39m()[33m=>[39m{[0m
+
+      at Object.toBe (tests/api.test.js:9:635)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 20 passed, 21 total
+Snapshots:   0 total
+Time:        1.02 s, estimated 2 s
+Ran all test suites.

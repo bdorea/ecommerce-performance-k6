@@ -1,0 +1,201 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: .\test\k6\smoke.js
+ web dashboard: http://127.0.0.1:5665
+        output: json (C:\projetos\performance\test\k6\reports\smoke-raw.json)
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 3m30s max duration (incl. graceful stop):
+              * smoke: 1 iterations shared among 1 VUs (maxDuration: 3m0s, gracefulStop: 30s)
+
+
+running (0m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+smoke   [   0% ] 1 VUs  0m01.0s/3m0s  0/1 shared iters
+
+running (0m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+smoke   [   0% ] 1 VUs  0m02.0s/3m0s  0/1 shared iters
+k6.exe : time="2026-12-13T13:48:25-03:00" level=warning msg="The test run was short, report generation was skipped 
+(not enough data)"
+No linha:2 caractere:753
++ ... k6\k6.exe'; & $k6 run --out "json=$report\smoke-raw.json" --summary-e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-12-1...t enough data)":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+  █ THRESHOLDS 
+
+    application_errors{endpoint:auth_login}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:auth_me}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:auth_register}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:cart_add}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:cart_get}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:orders_create}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:orders_detail}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:orders_list}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:products_detail}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:products_fixture_create}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:products_list}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    application_errors{endpoint:search_products}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    http_req_duration{endpoint:auth_login}
+    ✓ 'avg<=400' avg=10.34ms
+
+    http_req_duration{endpoint:auth_me}
+    ✓ 'avg<=400' avg=844.3µs
+
+    http_req_duration{endpoint:auth_register}
+    ✓ 'avg<=400' avg=15.59ms
+
+    http_req_duration{endpoint:cart_add}
+    ✓ 'avg<=400' avg=1.52ms
+
+    http_req_duration{endpoint:cart_get}
+    ✓ 'avg<=400' avg=1.39ms
+
+    http_req_duration{endpoint:orders_create}
+    ✓ 'avg<=400' avg=67.23ms
+
+    http_req_duration{endpoint:orders_detail}
+    ✓ 'avg<=400' avg=1.41ms
+
+    http_req_duration{endpoint:orders_list}
+    ✓ 'avg<=400' avg=61.08ms
+
+    http_req_duration{endpoint:products_detail}
+    ✓ 'avg<=400' avg=533.9µs
+
+    http_req_duration{endpoint:products_fixture_create}
+    ✓ 'avg<=400' avg=1.82ms
+
+    http_req_duration{endpoint:products_list}
+    ✓ 'avg<=400' avg=52.4ms
+
+    http_req_duration{endpoint:search_products}
+    ✓ 'avg<=400' avg=61.26ms
+
+    script_errors
+    ✓ 'rate==0' rate=0.00%
+
+    transport_errors
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 26      11.297634/s
+    checks_succeeded...: 100.00% 26 out of 26
+    checks_failed......: 0.00%   0 out of 26
+
+    ✓ auth_login expected status
+    ✓ auth_login valid response body
+    ✓ products_fixture_create expected status
+    ✓ products_fixture_create valid response body
+    ✓ auth_register expected status
+    ✓ auth_register valid response body
+    ✓ auth_me expected status
+    ✓ auth_me valid response body
+    ✓ products_list expected status
+    ✓ products_list valid response body
+    ✓ products_detail expected status
+    ✓ products_detail valid response body
+    ✓ search_products expected status
+    ✓ search_products valid response body
+    ✓ cart_get expected status
+    ✓ cart_get valid response body
+    ✓ cart_add expected status
+    ✓ cart_add valid response body
+    ✓ orders_create expected status
+    ✓ orders_create valid response body
+    ✓ orders_list expected status
+    ✓ orders_list valid response body
+    ✓ orders_detail expected status
+    ✓ orders_detail valid response body
+
+    CUSTOM
+    application_errors.......................: 0.00%  0 out of 13
+      { endpoint:auth_login }................: 0.00%  0 out of 2
+      { endpoint:auth_me }...................: 0.00%  0 out of 1
+      { endpoint:auth_register }.............: 0.00%  0 out of 1
+      { endpoint:cart_add }..................: 0.00%  0 out of 1
+      { endpoint:cart_get }..................: 0.00%  0 out of 1
+      { endpoint:orders_create }.............: 0.00%  0 out of 1
+      { endpoint:orders_detail }.............: 0.00%  0 out of 1
+      { endpoint:orders_list }...............: 0.00%  0 out of 1
+      { endpoint:products_detail }...........: 0.00%  0 out of 1
+      { endpoint:products_fixture_create }...: 0.00%  0 out of 1
+      { endpoint:products_list }.............: 0.00%  0 out of 1
+      { endpoint:search_products }...........: 0.00%  0 out of 1
+    endpoint_duration........................: avg=21.98ms min=533.9µs med=2.58ms  max=67.23ms p(90)=61.22ms p(95)=63.65ms
+    endpoint_requests........................: 13     5.648817/s
+    journeys_started.........................: 1      0.434524/s
+    script_errors............................: 0.00%  0 out of 13
+    transport_errors.........................: 0.00%  0 out of 13
+
+    HTTP
+    http_req_duration........................: avg=21.98ms min=533.9µs med=2.58ms  max=67.23ms p(90)=61.22ms p(95)=63.65ms
+      { endpoint:auth_login }................: avg=10.34ms min=2.58ms  med=10.34ms max=18.1ms  p(90)=16.55ms p(95)=17.32ms
+      { endpoint:auth_me }...................: avg=844.3µs min=844.3µs med=844.3µs max=844.3µs p(90)=844.3µs p(95)=844.3µs
+      { endpoint:auth_register }.............: avg=15.59ms min=15.59ms med=15.59ms max=15.59ms p(90)=15.59ms p(95)=15.59ms
+      { endpoint:cart_add }..................: avg=1.52ms  min=1.52ms  med=1.52ms  max=1.52ms  p(90)=1.52ms  p(95)=1.52ms 
+      { endpoint:cart_get }..................: avg=1.39ms  min=1.39ms  med=1.39ms  max=1.39ms  p(90)=1.39ms  p(95)=1.39ms 
+      { endpoint:orders_create }.............: avg=67.23ms min=67.23ms med=67.23ms max=67.23ms p(90)=67.23ms p(95)=67.23ms
+      { endpoint:orders_detail }.............: avg=1.41ms  min=1.41ms  med=1.41ms  max=1.41ms  p(90)=1.41ms  p(95)=1.41ms 
+      { endpoint:orders_list }...............: avg=61.08ms min=61.08ms med=61.08ms max=61.08ms p(90)=61.08ms p(95)=61.08ms
+      { endpoint:products_detail }...........: avg=533.9µs min=533.9µs med=533.9µs max=533.9µs p(90)=533.9µs p(95)=533.9µs
+      { endpoint:products_fixture_create }...: avg=1.82ms  min=1.82ms  med=1.82ms  max=1.82ms  p(90)=1.82ms  p(95)=1.82ms 
+      { endpoint:products_list }.............: avg=52.4ms  min=52.4ms  med=52.4ms  max=52.4ms  p(90)=52.4ms  p(95)=52.4ms 
+      { endpoint:search_products }...........: avg=61.26ms min=61.26ms med=61.26ms max=61.26ms p(90)=61.26ms p(95)=61.26ms
+      { expected_response:true }.............: avg=21.98ms min=533.9µs med=2.58ms  max=67.23ms p(90)=61.22ms p(95)=63.65ms
+    http_req_failed..........................: 0.00%  0 out of 13
+    http_reqs................................: 13     5.648817/s
+
+    EXECUTION
+    dropped_iterations.......................: 0      0/s
+    iteration_duration.......................: avg=2.28s   min=2.28s   med=2.28s   max=2.28s   p(90)=2.28s   p(95)=2.28s  
+    iterations...............................: 1      0.434524/s
+    vus......................................: 1      min=1       max=1
+    vus_max..................................: 1      min=1       max=1
+
+    NETWORK
+    data_received............................: 8.5 kB 3.7 kB/s
+    data_sent................................: 3.0 kB 1.3 kB/s
+
+
+
+
+running (0m02.3s), 0/1 VUs, 1 complete and 0 interrupted iterations
+smoke ✓ [ 100% ] 1 VUs  0m02.3s/3m0s  1/1 shared iters

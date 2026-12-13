@@ -1,0 +1,14 @@
+FROM node:20-alpine
+
+RUN apk add --no-cache git \
+    && git clone https://github.com/tiagotaq/ecommerce_performance_lab_api.git /app \
+    && git -C /app checkout 2aa7a155eaf4d2de665940fcfa5a9d8cfc5e3119 \
+    && cd /app \
+    && npm ci --omit=dev \
+    && rm -rf /app/.git \
+    && apk del git
+
+WORKDIR /app
+ENV PORT=3000
+EXPOSE 3000
+CMD ["node", "src/server.js"]
