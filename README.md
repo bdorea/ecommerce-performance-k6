@@ -88,7 +88,14 @@ misturados à taxa de falhas de aplicação.
 | `THINK_TIME_SECONDS` | `0.5` | Pausa entre etapas da jornada fechada |
 | `SMOKE_THINK_TIME_SECONDS` | `0.5` | Pausa para manter o smoke abaixo dos perfis de falha |
 
-## Pré-requisitos e API local
+## Como executar os testes
+
+Há duas opções: executar o k6 localmente pela CLI ou usar Docker Compose. Em
+ambas, inicie/prepare a API, rode primeiro o smoke test e depois escolha o
+modelo fechado ou aberto. Os comandos abaixo salvam logs, métricas brutas,
+resumos e dashboards em `test/k6/reports/`.
+
+### Pré-requisitos e API local
 
 - Node.js 20+ e npm para a execução local da API.
 - k6 2.4.0 ou compatível com o dashboard web nativo.
